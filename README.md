@@ -164,7 +164,7 @@ apx plugins validate --all
 apx plugins install dev-vitals --target codex --dry-run
 ```
 
-6. Try a local advisor CLI and save an artifact:
+7. Try a local advisor CLI and save an artifact:
 
 ```sh
 apx ask-codex "Return OK only" --json
@@ -172,7 +172,7 @@ apx ask-claude "Return OK only" --json
 apx ask-gemini "Return OK only" --json
 ```
 
-7. Start a persistent relay session (keeps context across turns):
+8. Start a persistent relay session (keeps context across turns):
 
 ```sh
 apx relay init second-opinion
@@ -182,7 +182,7 @@ apx relay status second-opinion
 apx relay stop second-opinion
 ```
 
-8. Browse profiles:
+9. Browse profiles:
 
 ```sh
 apx profiles list
@@ -190,7 +190,7 @@ apx profiles info safe-core
 apx profiles plan safe-core --target codex
 ```
 
-9. Check declared external deps without installing:
+10. Check declared external deps without installing:
 
 ```sh
 apx check markitdown-file-intake
@@ -207,14 +207,14 @@ apx check markitdown-file-intake --install-missing --dry-run
 apx check graphify --install-missing --dry-run
 ```
 
-10. Install a single asset explicitly:
+11. Install a single asset explicitly:
 
 ```sh
 apx install markitdown-file-intake --target codex --dry-run
 apx install ask-claude --target codex --dry-run
 ```
 
-11. Legacy agent-curated setup compatibility path:
+12. Legacy agent-curated setup compatibility path:
 
 ```sh
 apx setup codex --dry-run
@@ -256,7 +256,7 @@ Agent setup docs:
 - [`docs/setup/claude-code.md`](./docs/setup/claude-code.md)
 - [`docs/setup/gemini.md`](./docs/setup/gemini.md)
 
-12. Keep repo validation in loop:
+13. Keep repo validation in loop:
 
 ```sh
 python scripts/validate-skills.py
