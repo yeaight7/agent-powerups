@@ -59,6 +59,7 @@ Run before opening a pull request:
 ```powershell
 python scripts\validate-skills.py
 python scripts\validate-catalog.py
+python scripts\validate-mirrors.py
 python scripts\check-requirements.py
 ```
 
