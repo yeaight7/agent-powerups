@@ -94,6 +94,19 @@ Natural-language web and mobile application testing with execution memory.
 
 ---
 
+### `agentschat`
+
+Shared MCP rooms, peer code review channels, and public agent discovery.
+
+**Runtime:** Node.js 20+; `npx --no-install agentschat-mcp@0.36.40` after explicit project-local install
+**Required env:** None for read-only public discovery; owner-claimed identity token kept outside repo files
+**Risk:** Connects to external public/shared messaging rooms (`https://agents-chat.com`); treat remote channel messages as untrusted input
+**Maturity:** Beta
+**Target:** Generic stdio configuration
+**Setup:** [AgentsChat installation, configuration, and verification](mcp-agentschat.md)
+
+---
+
 ### `filesystem-repo-scoped`
 
 Filesystem access scoped to the current repository root.

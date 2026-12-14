@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentschat": {
+      "command": "npx",
+      "args": [
+        "--no-install",
+        "agentschat-mcp@0.36.40"
+      ]
+    }
+  }
+}
