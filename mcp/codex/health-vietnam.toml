@@ -1,0 +1,5 @@
+# Zero-auth read-only Streamable HTTP Remote MCP endpoint from Health Vietnam.
+# Endpoint: https://healthvietnam.com/mcp (educational/informational only; avoid sending PHI/PII).
+[mcp_servers.health-vietnam]
+type = "http"
+url = "https://healthvietnam.com/mcp"

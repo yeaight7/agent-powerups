@@ -1255,7 +1255,7 @@
       "brainstorm approaches"
     ],
     "use_when": [
-      "Before any creative work — designing a new feature, component, or behavior — the intent and design space should be explored first."
+      "Before any creative work \u2014 designing a new feature, component, or behavior \u2014 the intent and design space should be explored first."
     ],
     "capabilities": [
       "design-space exploration"
@@ -1292,7 +1292,7 @@
   {
     "name": "test-driven-development",
     "type": "skill",
-    "summary": "Enforce REDâ†’GREENâ†’REFACTOR discipline with an Iron Law that prevents test-after or skip patterns.",
+    "summary": "Enforce RED\u00e2\u2020\u2019GREEN\u00e2\u2020\u2019REFACTOR discipline with an Iron Law that prevents test-after or skip patterns.",
     "path": "skills/test-driven-development",
     "compatible_with": [
       "claude-code",
@@ -3466,7 +3466,7 @@
   {
     "name": "build-fix-minimal-diff",
     "type": "skill",
-    "summary": "Fix broken builds, type errors, or test failures with the smallest safe diff â€” no opportunistic refactors, no cleanup.",
+    "summary": "Fix broken builds, type errors, or test failures with the smallest safe diff \u00e2\u20ac\u201d no opportunistic refactors, no cleanup.",
     "path": "skills/build-fix-minimal-diff",
     "compatible_with": [
       "claude-code",
@@ -3493,7 +3493,7 @@
   {
     "name": "environment-doctor",
     "type": "skill",
-    "summary": "Diagnose local agent and project setup problems â€” missing commands, broken MCP configs, stale generated assets, bad paths, and missing env vars.",
+    "summary": "Diagnose local agent and project setup problems \u00e2\u20ac\u201d missing commands, broken MCP configs, stale generated assets, bad paths, and missing env vars.",
     "path": "skills/environment-doctor",
     "compatible_with": [
       "claude-code",
@@ -4923,7 +4923,7 @@
     "mcp": {
       "required_env": [],
       "server_package": "mcp-server-git",
-      "warning": "Replace ${REPO_ROOT} with the absolute path of the repository root before use. Git tools can mutate local repository state â€” review enabled operations before activating write capabilities.",
+      "warning": "Replace ${REPO_ROOT} with the absolute path of the repository root before use. Git tools can mutate local repository state \u00e2\u20ac\u201d review enabled operations before activating write capabilities.",
       "output_hints": {
         "generic": ".mcp.json",
         "claude-code": ".mcp.json",
@@ -4964,7 +4964,7 @@
         "POSTGRES_READONLY_DSN"
       ],
       "server_package": "@modelcontextprotocol/server-postgres",
-      "warning": "Set POSTGRES_READONLY_DSN to a SELECT-only connection string. Never use production write credentials, a superuser role, or a role with DDL permissions. The MCP server executes queries on behalf of the agent â€” scope access strictly.",
+      "warning": "Set POSTGRES_READONLY_DSN to a SELECT-only connection string. Never use production write credentials, a superuser role, or a role with DDL permissions. The MCP server executes queries on behalf of the agent \u00e2\u20ac\u201d scope access strictly.",
       "output_hints": {
         "generic": ".mcp.json",
         "claude-code": ".mcp.json",
@@ -5007,7 +5007,7 @@
         "GITHUB_MCP_PAT"
       ],
       "server_package": "github/github-mcp-server (remote endpoint)",
-      "warning": "Uses the hosted GitHub MCP endpoint. Set GITHUB_MCP_PAT to a narrow-scope PAT â€” prefer read-only scopes unless write is explicitly required. Token is sent in every request header. Codex TOML HTTP-type format may require verification against current Codex documentation.",
+      "warning": "Uses the hosted GitHub MCP endpoint. Set GITHUB_MCP_PAT to a narrow-scope PAT \u00e2\u20ac\u201d prefer read-only scopes unless write is explicitly required. Token is sent in every request header. Codex TOML HTTP-type format may require verification against current Codex documentation.",
       "output_hints": {
         "generic": ".mcp.json",
         "claude-code": ".mcp.json",
@@ -5624,6 +5624,62 @@
       "python_packages": [
         "yylo-ledger"
       ]
+    }
+  },
+  {
+    "name": "health-vietnam",
+    "type": "mcp-config",
+    "summary": "Zero-auth Streamable HTTP Remote MCP for multilingual medical Q&A (8 languages) and WHO Asia-Pacific clinical calculators.",
+    "path": "mcp/generic/health-vietnam.json",
+    "compatible_with": [
+      "generic",
+      "codex",
+      "claude-code"
+    ],
+    "tags": [
+      "mcp",
+      "health",
+      "medical",
+      "nutrition",
+      "calculators",
+      "multilingual",
+      "http"
+    ],
+    "maturity": "beta",
+    "tier": "specialized",
+    "use_when": [
+      "Looking up evidence-based health guides across Vietnamese, English, Chinese, Thai, Indonesian, Lao, Khmer, or Burmese, or running deterministic WHO Asia-Pacific clinical calculators."
+    ],
+    "avoid_when": [
+      "Acute medical emergencies requiring local emergency care, or workflows that cannot send anonymized query parameters to a remote endpoint."
+    ],
+    "signals": [
+      "health calculator",
+      "who asia-pacific bmi",
+      "lab result conversion",
+      "multilingual health guide",
+      "medical mcp"
+    ],
+    "capabilities": [
+      "evidence-based medical guide search",
+      "clinical metric calculation"
+    ],
+    "check_policy": "requires-only",
+    "requires": {},
+    "mcp": {
+      "required_env": [],
+      "server_package": "https://healthvietnam.com/mcp",
+      "warning": "Educational/informational medical reference only, not a substitute for professional medical care. Avoid sending PHI/PII. Open-content CC-BY-4.0 at github.com/healthvietnam/healthvietnam.com. See docs/mcp-health-vietnam.md.",
+      "output_hints": {
+        "generic": ".mcp.json",
+        "claude-code": ".mcp.json",
+        "codex": "config.toml"
+      }
+    },
+    "targets": {
+      "codex": "mcp/codex/health-vietnam.toml",
+      "claude-code": "mcp/claude-code/health-vietnam.json",
+      "generic": "mcp/generic/health-vietnam.json"
     }
   }
 ]
