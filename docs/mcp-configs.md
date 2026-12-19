@@ -255,3 +255,16 @@ Remote sandboxed code execution via E2B.
 - [`docs/security-model.md`](./security-model.md) — full security policy
 - [`catalog.json`](../catalog.json) — machine-readable catalog with maturity, warnings, and target paths
 - [`hooks/mcp/`](../hooks/mcp/) — hook recipes for MCP write and config change guards
+
+---
+
+### `health-vietnam`
+
+Zero-auth read-only Remote MCP server for multilingual medical guides (8 languages: `vi`, `en`, `zh`, `th`, `id`, `lo`, `km`, `my`) and WHO Asia-Pacific clinical calculators.
+
+**Runtime:** HTTP (remote Streamable HTTP)
+**Required env:** None
+**Risk:** Low. Read-only informational reference; avoid sending identifiable personal health data (PHI/PII).
+**Maturity:** Beta
+
+See `docs/mcp-health-vietnam.md` for copy-paste `.mcp.json` and Codex `config.toml` templates.
